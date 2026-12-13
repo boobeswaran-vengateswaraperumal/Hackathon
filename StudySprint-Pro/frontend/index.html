@@ -1,0 +1,867 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#10152b">
+    <meta name="description" content="StudySprint Pro - Student Academic and Campus Life OS">
+    <title>StudySprint Pro | Student Dashboard</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+</head>
+
+<body>
+
+<div class="ambient-background">
+    <div class="ambient-orb orb-one"></div>
+    <div class="ambient-orb orb-two"></div>
+    <div class="ambient-orb orb-three"></div>
+</div>
+
+<!-- LOGIN SCREEN (Name only) -->
+<section id="loginScreen" class="login-screen">
+    <div class="login-card">
+        <div class="brand-logo">
+            <i class="fa-solid fa-graduation-cap"></i>
+        </div>
+
+        <p class="eyebrow">YOUR PERSONAL STUDY COMPANION</p>
+        <h1>StudySprint <span>Pro</span></h1>
+        <p class="muted-text">
+            Plan smarter. Focus deeper. Achieve more.
+        </p>
+
+        <form id="loginForm">
+            <label for="studentName">Your name</label>
+            <input id="studentName" type="text" placeholder="Enter your name" required>
+
+            <button class="primary-btn full-width" type="submit">
+                Enter Dashboard <i class="fa-solid fa-arrow-right"></i>
+            </button>
+        </form>
+
+        <p class="login-footnote">Built for ambitious students.</p>
+    </div>
+</section>
+
+
+<!-- MAIN APPLICATION -->
+<div id="appShell" class="app-shell hidden">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar" id="sidebar">
+
+        <div class="sidebar-brand">
+            <div class="brand-icon">
+                <i class="fa-solid fa-graduation-cap"></i>
+            </div>
+            <div>
+                <h2>StudySprint <span>Pro</span></h2>
+                <small>Student OS</small>
+            </div>
+        </div>
+
+        <div class="sidebar-profile">
+            <div class="profile-avatar" id="profileAvatar">S</div>
+            <div class="profile-details">
+                <strong id="sidebarStudentName">Student</strong>
+                <small>Student Account</small>
+            </div>
+        </div>
+
+        <nav class="sidebar-nav">
+
+            <p class="nav-heading">OVERVIEW</p>
+
+            <button class="nav-link active" data-section="dashboard">
+                <i class="fa-solid fa-grid-2"></i> Dashboard
+            </button>
+
+            <button class="nav-link" data-section="tasks">
+                <i class="fa-solid fa-list-check"></i> Task Manager
+            </button>
+
+            <button class="nav-link" data-section="exams">
+                <i class="fa-solid fa-calendar-days"></i> Exam Planner
+            </button>
+
+            <p class="nav-heading">STUDY TOOLS</p>
+
+            <button class="nav-link" data-section="focus">
+                <i class="fa-solid fa-stopwatch"></i> Focus Room
+            </button>
+
+            <button class="nav-link" data-section="study-kits">
+                <i class="fa-solid fa-book-open"></i> Study Kits
+            </button>
+
+            <button class="nav-link" data-section="revision">
+                <i class="fa-solid fa-brain"></i> Smart Revision
+            </button>
+
+            <button class="nav-link" data-section="syllabus">
+                <i class="fa-solid fa-list-ol"></i> Syllabus Tracker
+            </button>
+
+            <button class="nav-link" data-section="notes">
+                <i class="fa-solid fa-note-sticky"></i> Notes
+            </button>
+
+            <p class="nav-heading">STUDENT LIFE</p>
+
+            <button class="nav-link" data-section="attendance">
+                <i class="fa-solid fa-calendar-check"></i> Attendance Shield
+            </button>
+
+            <button class="nav-link" data-section="habits">
+                <i class="fa-solid fa-heart"></i> Daily Habits
+            </button>
+
+            <button class="nav-link" data-section="expenses">
+                <i class="fa-solid fa-wallet"></i> Expense Tracker
+            </button>
+
+            <p class="nav-heading">CAREER & ANALYTICS</p>
+
+            <button class="nav-link" data-section="performance">
+                <i class="fa-solid fa-chart-line"></i> Performance
+            </button>
+
+            <button class="nav-link" data-section="gate">
+                <i class="fa-solid fa-atom"></i> GATE Preparation
+            </button>
+
+            <button class="nav-link" data-section="internships">
+                <i class="fa-solid fa-briefcase"></i> Internships
+            </button>
+
+            <button class="nav-link" data-section="calculator">
+                <i class="fa-solid fa-calculator"></i> Grade Calculator
+            </button>
+
+        </nav>
+
+        <div class="sidebar-bottom">
+            <button class="nav-link" id="themeToggle">
+                <i class="fa-solid fa-moon"></i> Toggle Theme
+            </button>
+
+            <button class="nav-link logout-link" id="logoutBtn">
+                <i class="fa-solid fa-right-from-bracket"></i> Logout
+            </button>
+        </div>
+    </aside>
+
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+
+        <!-- TOPBAR -->
+        <header class="topbar">
+            <div class="topbar-left">
+                <button id="menuToggle" class="icon-btn mobile-menu-btn">
+                    <i class="fa-solid fa-bars"></i>
+                </button>
+
+                <div>
+                    <p class="eyebrow">STUDENT WORKSPACE</p>
+                    <h2 id="pageTitle">Dashboard</h2>
+                </div>
+            </div>
+
+            <div class="topbar-right">
+                <span class="today-date" id="todayDate"></span>
+                <div class="top-avatar" id="topAvatar">S</div>
+            </div>
+        </header>
+
+
+        <!-- DASHBOARD -->
+        <section id="dashboard" class="page-section active-section">
+
+            <div class="welcome-banner">
+                <div>
+                    <p class="eyebrow">YOUR PROGRESS STARTS HERE</p>
+                    <h1>Welcome back, <span id="welcomeName">Student</span>!</h1>
+                    <p>Small steps every day create remarkable results.</p>
+                </div>
+
+                <div class="welcome-decoration">
+                    <i class="fa-solid fa-rocket"></i>
+                </div>
+            </div>
+
+            <div class="stats-grid">
+
+                <article class="stat-card">
+                    <div class="stat-icon purple">
+                        <i class="fa-solid fa-list-check"></i>
+                    </div>
+                    <p>Total Tasks</p>
+                    <h2 id="totalTasks">0</h2>
+                    <small>Tasks created</small>
+                </article>
+
+                <article class="stat-card">
+                    <div class="stat-icon green">
+                        <i class="fa-solid fa-circle-check"></i>
+                    </div>
+                    <p>Completed</p>
+                    <h2 id="completedTasks">0</h2>
+                    <small>Tasks completed</small>
+                </article>
+
+                <article class="stat-card">
+                    <div class="stat-icon blue">
+                        <i class="fa-solid fa-clock"></i>
+                    </div>
+                    <p>Focus Hours</p>
+                    <h2 id="focusHours">0</h2>
+                    <small>Total focused hours</small>
+                </article>
+
+                <article class="stat-card">
+                    <div class="stat-icon orange">
+                        <i class="fa-solid fa-chart-pie"></i>
+                    </div>
+                    <p>Completion</p>
+                    <h2 id="completionRate">0%</h2>
+                    <small>Task completion rate</small>
+                </article>
+
+            </div>
+
+            <div class="dashboard-grid">
+
+                <article class="panel">
+                    <div class="panel-heading">
+                        <div>
+                            <p class="eyebrow">YOUR WORKLOAD</p>
+                            <h3>Recent Tasks</h3>
+                        </div>
+                        <button class="text-btn" data-go="tasks">View all</button>
+                    </div>
+                    <div id="dashboardTasks" class="data-list">
+                        <p class="empty-state">Your tasks will appear here.</p>
+                    </div>
+                </article>
+
+                <article class="panel">
+                    <div class="panel-heading">
+                        <div>
+                            <p class="eyebrow">UPCOMING</p>
+                            <h3>Next Exams</h3>
+                        </div>
+                        <button class="text-btn" data-go="exams">View all</button>
+                    </div>
+                    <div id="dashboardExams" class="data-list">
+                        <p class="empty-state">Add your upcoming exams.</p>
+                    </div>
+                </article>
+
+            </div>
+
+            <article class="panel">
+                <div class="panel-heading">
+                    <div>
+                        <p class="eyebrow">YOUR ACADEMIC JOURNEY</p>
+                        <h3>Exam Readiness</h3>
+                    </div>
+                </div>
+                <div id="readinessList" class="readiness-list">
+                    <p class="empty-state">Your exam readiness will appear here.</p>
+                </div>
+            </article>
+
+        </section>
+
+
+        <!-- TASK MANAGER -->
+        <section id="tasks" class="page-section">
+
+            <div class="section-intro">
+                <p class="eyebrow">PLAN YOUR DAY</p>
+                <h1>Smart Task Manager</h1>
+                <p>Organise assignments, projects and daily goals.</p>
+            </div>
+
+            <article class="panel">
+                <h3>Create a Task</h3>
+
+                <form id="taskForm" class="form-grid">
+                    <input id="taskTitle" type="text" placeholder="Task title" required>
+                    <input id="taskCategory" type="text" placeholder="Category / Subject">
+
+                    <select id="taskPriority">
+                        <option value="Low">Low Priority</option>
+                        <option value="Medium" selected>Medium Priority</option>
+                        <option value="High">High Priority</option>
+                    </select>
+
+                    <input id="taskDueDate" type="date">
+
+                    <textarea id="taskDescription" placeholder="Task description"></textarea>
+
+                    <label class="checkbox-label">
+                        <input id="taskRecurring" type="checkbox">
+                        Recurring task
+                    </label>
+
+                    <button class="primary-btn" type="submit">
+                        <i class="fa-solid fa-plus"></i> Add Task
+                    </button>
+                </form>
+            </article>
+
+            <article class="panel">
+                <div class="panel-heading">
+                    <h3>Your Tasks</h3>
+
+                    <select id="taskFilter">
+                        <option value="all">All Tasks</option>
+                        <option value="pending">Pending</option>
+                        <option value="completed">Completed</option>
+                    </select>
+                </div>
+
+                <div id="taskList" class="data-list">
+                    <p class="empty-state">No tasks added yet.</p>
+                </div>
+
+                <button id="clearCompletedTasks" class="danger-btn">
+                    Clear Completed Tasks
+                </button>
+            </article>
+
+        </section>
+
+
+        <!-- EXAM PLANNER -->
+        <section id="exams" class="page-section">
+
+            <div class="section-intro">
+                <p class="eyebrow">STAY PREPARED</p>
+                <h1>Exam Planner</h1>
+                <p>Track exam dates and preparation progress.</p>
+            </div>
+
+            <article class="panel">
+                <h3>Add an Exam</h3>
+
+                <form id="examForm" class="form-grid">
+                    <input id="examSubject" type="text" placeholder="Subject" required>
+                    <input id="examName" type="text" placeholder="Exam name" required>
+                    <input id="examDate" type="date" required>
+
+                    <label>
+                        Syllabus coverage (%)
+                        <input id="examCoverage" type="number" min="0" max="100" value="0">
+                    </label>
+
+                    <select id="examPreparation">
+                        <option>Not Started</option>
+                        <option>Started</option>
+                        <option>In Progress</option>
+                        <option>Completed</option>
+                    </select>
+
+                    <button class="primary-btn" type="submit">Add Exam</button>
+                </form>
+            </article>
+
+            <article class="panel">
+                <h3>Upcoming Exams</h3>
+                <div id="examList" class="data-list">
+                    <p class="empty-state">No exams added.</p>
+                </div>
+            </article>
+
+        </section>
+        <!-- FOCUS ROOM -->
+        <section id="focus" class="page-section">
+
+            <div class="section-intro">
+                <p class="eyebrow">DEEP WORK MODE</p>
+                <h1>Focus Room</h1>
+                <p>Build concentration through focused sessions.</p>
+            </div>
+
+            <article class="panel focus-panel">
+                <div class="focus-subject">
+                    <input id="focusSubject" type="text" placeholder="What are you studying?">
+                </div>
+
+                <div class="timer-circle">
+                    <span id="timerDisplay">25:00</span>
+                    <small>MINUTES</small>
+                </div>
+
+                <div class="timer-settings">
+                    <button class="secondary-btn" data-timer="25">25 min</button>
+                    <button class="secondary-btn" data-timer="50">50 min</button>
+                    <button class="secondary-btn" data-timer="60">60 min</button>
+                </div>
+
+                <div class="timer-controls">
+                    <button id="startTimer" class="primary-btn">
+                        <i class="fa-solid fa-play"></i> Start
+                    </button>
+                    <button id="pauseTimer" class="secondary-btn">
+                        <i class="fa-solid fa-pause"></i> Pause
+                    </button>
+                    <button id="resetTimer" class="secondary-btn">
+                        <i class="fa-solid fa-rotate-left"></i> Reset
+                    </button>
+                </div>
+
+                <div class="focus-extra">
+                    <label for="distractionCount">Distractions</label>
+                    <input id="distractionCount" type="number" min="0" value="0">
+                </div>
+
+                <div class="sound-options">
+                    <h3>Focus Soundscapes</h3>
+                    <button class="secondary-btn" data-sound="brown">Brown Noise</button>
+                    <button class="secondary-btn" data-sound="white">White Noise</button>
+                    <button class="secondary-btn" data-sound="stop">Stop Sound</button>
+                </div>
+            </article>
+
+        </section>
+
+
+        <!-- STUDY KITS -->
+        <section id="study-kits" class="page-section">
+
+            <div class="section-intro">
+                <p class="eyebrow">LEARN EFFICIENTLY</p>
+                <h1>Study Kits</h1>
+                <p>Save summaries, formulas, flashcards and quizzes.</p>
+            </div>
+
+            <article class="panel">
+                <h3>Create a Study Kit</h3>
+
+                <form id="studyKitForm">
+                    <input id="kitTopic" type="text" placeholder="Topic name" required>
+                    <textarea id="kitSummary" placeholder="Write your summary"></textarea>
+                    <textarea id="kitFormulas" placeholder="Formulas (one per line)"></textarea>
+                    <textarea id="kitFlashcards" placeholder="Flashcards: one question and answer per line, separated by |"></textarea>
+                    <textarea id="kitQuiz" placeholder="Quiz questions and answers"></textarea>
+                    <button class="primary-btn" type="submit">Save Study Kit</button>
+                </form>
+            </article>
+
+            <article class="panel">
+                <h3>Saved Study Kits</h3>
+                <div id="studyKitList" class="data-list">
+                    <p class="empty-state">No study kits saved.</p>
+                </div>
+            </article>
+
+        </section>
+
+
+        <!-- SMART REVISION -->
+        <section id="revision" class="page-section">
+
+            <div class="section-intro">
+                <p class="eyebrow">REMEMBER MORE</p>
+                <h1>Smart Revision</h1>
+                <p>Use spaced repetition to revise at the right time.</p>
+            </div>
+
+            <article class="panel">
+                <h3>Create a Revision Card</h3>
+
+                <form id="revisionForm">
+                    <input id="revisionSubject" type="text" placeholder="Subject" required>
+                    <textarea id="revisionQuestion" placeholder="Question" required></textarea>
+                    <textarea id="revisionAnswer" placeholder="Answer" required></textarea>
+                    <button class="primary-btn" type="submit">Create Card</button>
+                </form>
+            </article>
+
+            <article class="panel">
+                <h3>Revision Cards</h3>
+                <div id="revisionList" class="data-list">
+                    <p class="empty-state">No revision cards yet.</p>
+                </div>
+            </article>
+
+        </section>
+
+
+        <!-- SYLLABUS TRACKER -->
+        <section id="syllabus" class="page-section">
+
+            <div class="section-intro">
+                <p class="eyebrow">TRACK YOUR PROGRESS</p>
+                <h1>Syllabus Tracker</h1>
+                <p>Monitor subject-wise unit completion.</p>
+            </div>
+
+            <article class="panel">
+                <h3>Add Syllabus Unit</h3>
+
+                <form id="syllabusForm">
+                    <input id="syllabusSubject" type="text" placeholder="Subject" required>
+                    <input id="syllabusCode" type="text" placeholder="Unit code">
+                    <input id="syllabusTitle" type="text" placeholder="Unit title" required>
+
+                    <label>
+                        Coverage percentage
+                        <input id="syllabusCoverage" type="number" min="0" max="100" value="0">
+                    </label>
+
+                    <input id="syllabusPYQ" type="number" min="0" placeholder="Previous year question frequency">
+                    <button class="primary-btn" type="submit">Add Unit</button>
+                </form>
+            </article>
+
+            <article class="panel">
+                <h3>Subject Progress</h3>
+                <div id="syllabusList" class="data-list">
+                    <p class="empty-state">Add your syllabus units.</p>
+                </div>
+            </article>
+
+        </section>
+
+
+        <!-- NOTES -->
+        <section id="notes" class="page-section">
+
+            <div class="section-intro">
+                <p class="eyebrow">YOUR KNOWLEDGE SPACE</p>
+                <h1>Notes</h1>
+                <p>Keep important academic notes organised.</p>
+            </div>
+
+            <article class="panel">
+                <h3>Create a Note</h3>
+
+                <form id="noteForm">
+                    <input id="noteTitle" type="text" placeholder="Note title" required>
+                    <input id="noteSubject" type="text" placeholder="Subject">
+                    <textarea id="noteContent" rows="7" placeholder="Write your notes..."></textarea>
+
+                    <label class="checkbox-label">
+                        <input id="notePinned" type="checkbox">
+                        Pin this note
+                    </label>
+
+                    <button class="primary-btn" type="submit">Save Note</button>
+                </form>
+            </article>
+
+            <article class="panel">
+                <h3>Saved Notes</h3>
+                <div id="notesList" class="data-list">
+                    <p class="empty-state">No notes saved.</p>
+                </div>
+            </article>
+
+        </section>
+        <!-- ATTENDANCE -->
+        <section id="attendance" class="page-section">
+
+            <div class="section-intro">
+                <p class="eyebrow">PROTECT YOUR ATTENDANCE</p>
+                <h1>Attendance Shield</h1>
+                <p>Track attendance and estimate classes to attend.</p>
+            </div>
+
+            <article class="panel">
+                <h3>Add Attendance</h3>
+
+                <form id="attendanceForm">
+                    <input id="attendanceSubject" type="text" placeholder="Subject" required>
+                    <input id="attendanceTotal" type="number" min="0" placeholder="Total classes" required>
+                    <input id="attendanceAttended" type="number" min="0" placeholder="Classes attended" required>
+                    <button class="primary-btn" type="submit">Save Attendance</button>
+                </form>
+            </article>
+
+            <article class="panel">
+                <div class="panel-heading">
+                    <h3>Attendance Records</h3>
+                    <button id="refreshAttendancePrediction" class="secondary-btn">
+                        Calculate Prediction
+                    </button>
+                </div>
+
+                <div id="attendanceList" class="data-list">
+                    <p class="empty-state">No attendance records.</p>
+                </div>
+
+                <div id="attendancePrediction" class="ai-result">
+                    Your attendance prediction will appear here.
+                </div>
+            </article>
+
+        </section>
+
+
+        <!-- DAILY HABITS -->
+        <section id="habits" class="page-section">
+
+            <div class="section-intro">
+                <p class="eyebrow">BALANCE YOUR LIFE</p>
+                <h1>Daily Habits</h1>
+                <p>Build healthy habits alongside academic progress.</p>
+            </div>
+
+            <article class="panel">
+                <h3>Today's Check-in</h3>
+
+                <form id="habitForm">
+                    <label>Water glasses</label>
+                    <input id="habitWater" type="number" min="0" value="0">
+
+                    <label>Sleep hours</label>
+                    <input id="habitSleep" type="number" min="0" max="24" step="0.5" value="0">
+
+                    <label>Mood</label>
+                    <select id="habitMood">
+                        <option value="">Choose mood</option>
+                        <option>Excellent</option>
+                        <option>Good</option>
+                        <option>Okay</option>
+                        <option>Low</option>
+                    </select>
+
+                    <label class="checkbox-label">
+                        <input id="habitRevision" type="checkbox">
+                        Completed revision
+                    </label>
+
+                    <label class="checkbox-label">
+                        <input id="habitExercise" type="checkbox">
+                        Completed exercise
+                    </label>
+
+                    <button class="primary-btn" type="submit">Save Today's Habits</button>
+                </form>
+            </article>
+
+        </section>
+
+
+        <!-- EXPENSE TRACKER -->
+        <section id="expenses" class="page-section">
+
+            <div class="section-intro">
+                <p class="eyebrow">MANAGE YOUR MONEY</p>
+                <h1>Expense Tracker</h1>
+                <p>Record and monitor your daily spending.</p>
+            </div>
+
+            <article class="panel">
+                <h3>Add an Expense</h3>
+
+                <form id="expenseForm">
+                    <input id="expenseTitle" type="text" placeholder="Expense name" required>
+                    <input id="expenseCategory" type="text" placeholder="Category">
+                    <input id="expenseAmount" type="number" min="0.01" step="0.01" placeholder="Amount (₹)" required>
+                    <input id="expenseDate" type="date" required>
+                    <button class="primary-btn" type="submit">Add Expense</button>
+                </form>
+            </article>
+
+            <article class="panel">
+                <h3>Expense History</h3>
+                <h2 id="totalExpense">₹0.00</h2>
+                <div id="expenseList" class="data-list">
+                    <p class="empty-state">No expenses recorded.</p>
+                </div>
+            </article>
+
+        </section>
+
+
+        <!-- PERFORMANCE -->
+        <section id="performance" class="page-section">
+
+            <div class="section-intro">
+                <p class="eyebrow">MEASURE YOUR GROWTH</p>
+                <h1>Performance Analytics</h1>
+                <p>Record assessments and understand your progress.</p>
+            </div>
+
+            <article class="panel">
+                <h3>Add Assessment Result</h3>
+
+                <form id="performanceForm">
+                    <input id="performanceSubject" type="text" placeholder="Subject" required>
+                    <input id="performanceAssessment" type="text" placeholder="Assessment name" required>
+                    <input id="performanceMarks" type="number" min="0" step="0.01" placeholder="Marks obtained" required>
+                    <input id="performanceTotal" type="number" min="0.01" step="0.01" placeholder="Total marks" required>
+                    <input id="performanceDate" type="date">
+                    <button class="primary-btn" type="submit">Save Result</button>
+                </form>
+            </article>
+
+            <article class="panel">
+                <h3>Assessment History</h3>
+                <div id="performanceList" class="data-list">
+                    <p class="empty-state">No assessment results.</p>
+                </div>
+            </article>
+
+        </section>
+
+
+        <!-- GATE PREPARATION -->
+        <section id="gate" class="page-section">
+
+            <div class="section-intro">
+                <p class="eyebrow">COMPETITIVE EXAM JOURNEY</p>
+                <h1>GATE Preparation</h1>
+                <p>Track topics, completion and mock test scores.</p>
+            </div>
+
+            <article class="panel">
+                <h3>Add a Topic</h3>
+
+                <form id="gateForm">
+                    <input id="gateExamName" type="text" value="GATE" placeholder="Exam name">
+                    <input id="gateSubject" type="text" placeholder="Subject" required>
+                    <input id="gateTopic" type="text" placeholder="Topic name" required>
+                    <input id="gateMockScore" type="number" min="0" step="0.01" placeholder="Mock score (optional)">
+
+                    <label class="checkbox-label">
+                        <input id="gateCompleted" type="checkbox">
+                        Topic completed
+                    </label>
+
+                    <button class="primary-btn" type="submit">Save Progress</button>
+                </form>
+            </article>
+
+            <article class="panel">
+                <h3>Preparation Progress</h3>
+                <div id="gateList" class="data-list">
+                    <p class="empty-state">No topics recorded.</p>
+                </div>
+            </article>
+
+        </section>
+
+
+        <!-- INTERNSHIPS -->
+        <section id="internships" class="page-section">
+
+            <div class="section-intro">
+                <p class="eyebrow">BUILD YOUR CAREER</p>
+                <h1>Internship Tracker</h1>
+                <p>Organise applications and track your opportunities.</p>
+            </div>
+
+            <article class="panel">
+                <h3>Add Internship</h3>
+
+                <form id="internshipForm">
+                    <input id="internshipCompany" type="text" placeholder="Company" required>
+                    <input id="internshipRole" type="text" placeholder="Role" required>
+                    <input id="internshipLink" type="url" placeholder="Application link">
+
+                    <select id="internshipStatus">
+                        <option>Interested</option>
+                        <option>Preparing</option>
+                        <option>Applied</option>
+                        <option>Assessment</option>
+                        <option>Interview</option>
+                        <option>Selected</option>
+                        <option>Rejected</option>
+                    </select>
+
+                    <input id="internshipDate" type="date">
+                    <textarea id="internshipNotes" placeholder="Notes"></textarea>
+
+                    <button class="primary-btn" type="submit">Save Application</button>
+                </form>
+            </article>
+
+            <article class="panel">
+                <h3>My Applications</h3>
+                <div id="internshipList" class="data-list">
+                    <p class="empty-state">No internship applications.</p>
+                </div>
+            </article>
+
+        </section>
+
+
+        <!-- GRADE CALCULATOR -->
+        <section id="calculator" class="page-section">
+
+            <div class="section-intro">
+                <p class="eyebrow">PLAN YOUR ACADEMIC GOALS</p>
+                <h1>Grade Calculator</h1>
+                <p>Estimate your semester GPA and CGPA.</p>
+            </div>
+
+            <article class="panel">
+                <h3>Semester GPA Calculator</h3>
+
+                <div id="gradeSubjects">
+                    <div class="grade-row">
+                        <input type="text" placeholder="Subject">
+                        <input type="number" class="grade-credit" min="1" placeholder="Credits">
+                        <input type="number" class="grade-point" min="0" max="10" step="0.01" placeholder="Grade point">
+                    </div>
+                </div>
+
+                <button id="addGradeSubject" class="secondary-btn">
+                    <i class="fa-solid fa-plus"></i> Add Subject
+                </button>
+
+                <button id="calculateGPA" class="primary-btn">Calculate GPA</button>
+
+                <div id="gpaResult" class="ai-result">
+                    Your GPA will appear here.
+                </div>
+            </article>
+
+            <article class="panel">
+                <h3>CGPA Calculator</h3>
+
+                <form id="cgpaForm">
+                    <input id="previousCGPA" type="number" min="0" max="10" step="0.01" placeholder="Previous CGPA">
+                    <input id="previousCredits" type="number" min="0" placeholder="Previous total credits">
+                    <input id="currentGPA" type="number" min="0" max="10" step="0.01" placeholder="Current semester GPA">
+                    <input id="currentCredits" type="number" min="0" placeholder="Current semester credits">
+                    <button class="primary-btn" type="submit">Calculate CGPA</button>
+                </form>
+
+                <div id="cgpaResult" class="ai-result">
+                    Your CGPA will appear here.
+                </div>
+            </article>
+
+        </section>
+
+
+        <!-- FOOTER -->
+        <footer class="app-footer">
+            <p>StudySprint Pro · Your Academic and Campus Life OS</p>
+            <small>Learn consistently. Grow confidently.</small>
+        </footer>
+
+    </main>
+</div>
+
+
+<!-- TOAST MESSAGE -->
+<div id="toast" class="toast"></div>
+
+<script src="app.js"></script>
+
+</body>
+</html>
